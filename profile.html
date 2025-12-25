@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteGrid | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="styles.css">
+     <script src="profile.js"></script>
+</head>
+<body>
+
+    <!-- כותרת עליונה (Header) -->
+    <header class="main-header profile-header">
+        <h1 class="logo">TasteGrid</h1>
+        <span id="welcome-message" class="welcome-text">Hello, Hagar</span>
+        <a href="login.html" class="logout-button">Log Out</a>
+    </header>
+
+    <!-- כותרת משנית -->
+    <div class="sub-header">
+        <h2 class="sub-header-title">Your recipes</h2>
+        <button id="add-recipe-btn" onclick="window.location.href='new_recipe.html'" class="cta-button add-button">Add +</button>
+    </div>
+
+    <!-- תוכן מרכזי -->
+    <main class="profile-hero-section">
+
+        <!-- טאבים לסינון קבוצות מתכונים -->
+        <nav class="groups-nav-container">
+            <div id="groups-row" class="groups-row">
+                <button class="group-tab active" data-group="all">All</button>
+                <button class="group-tab" data-group="shared">Shared with you</button>
+                <button id="add-group-btn" class="group-tab add-group-btn">+</button>
+            </div>
+        </nav>
+
+        <!-- לוח המתכונים – כאן מוצגים כל כרטיסי המתכונים -->
+        <section id="recipe-grid" class="recipe-grid">
+
+            <!-- 1. עוגת שוקולד -->
+            <article class="recipe-card" data-id="1">
+                <div class="recipe-image-wrapper">
+                    <img src="images/chocolate-birthday-cake-1365x2048.jpg"
+                         alt="Dreamy chocolate cake slice with sprinkles"
+                         class="recipe-image">
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-name">Dreamy Chocolate Cake</h3>
+                    <p class="recipe-meta">Serves: 10</p>
+                    <button class="secondary-button view-button">View recipe</button>
+                </div>
+            </article>
+
+            <!-- 2. פסטה שמנת פסטו -->
+            <article class="recipe-card" data-id="2">
+                <div class="recipe-image-wrapper">
+                    <img src="images/Creamy-Pesto-Pasta-1-scaled.jpg"
+                         alt="Creamy pesto pasta"
+                         class="recipe-image">
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-name">Creamy Pesto Pasta</h3>
+                    <p class="recipe-meta">Serves: 4</p>
+                    <button class="secondary-button view-button">View recipe</button>
+                </div>
+            </article>
+
+            <!-- 3. סלט קינואה -->
+            <article class="recipe-card" data-id="3">
+                <div class="recipe-image-wrapper">
+                    <img src="images/Summer-Quinoa-Salad-8.jpg"
+                         alt="Summer quinoa salad"
+                         class="recipe-image">
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-name">Summer Quinoa Salad</h3>
+                    <p class="recipe-meta">Serves: 3</p>
+                    <button class="secondary-button view-button">View recipe</button>
+                </div>
+            </article>
+
+            <!-- 4. פרנצ' טוסט -->
+            <article class="recipe-card" data-id="4">
+                 <div class="recipe-image-wrapper">
+                     <img src="images/Easy-Cinnamon-French-Toast-Recipe.jpg"
+                         alt="Easy cinnamon french toast"
+                        class="recipe-image">
+                </div>
+                <div class="recipe-card-body">
+                  <h3 class="recipe-name">Cinnamon French Toast</h3>
+                    <p class="recipe-meta">Serves: 2</p>
+                    <button class="secondary-button view-button">View recipe</button>
+                </div>
+            </article>
+
+            <!-- 5. מרק עדשים  -->
+            <article class="recipe-card" data-id="5">
+                <div class="recipe-image-wrapper">
+                    <img src="images/Close-up-of-hearty-vegetable-lentil-soup-with-spinach-and-carrots-in-a-rustic-bowl.jpg"
+                         alt="Hearty vegetable lentil soup"
+                         class="recipe-image">
+                </div>
+                <div class="recipe-card-body">
+                    <h3 class="recipe-name">Lentil Vegetable Soup</h3>
+                    <p class="recipe-meta">Serves: 5</p>
+                    <button class="secondary-button view-button">View recipe</button>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="copyright-right">© 2025 TasteGrid</div>
+        <div class="contact-left">Email us: TasteGrid@cooks.com</div>
+    </footer>
+
+</body>
+</html>

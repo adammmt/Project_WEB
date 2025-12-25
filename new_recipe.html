@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteGrid | New Recipe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="new_recipe.js"></script>
+</head>
+
+<body>
+
+    <!-- סרגל עליון המוצג לאחר התחברות -->
+    <header class="main-header profile-header">
+        <h1 class="logo">TasteGrid</h1>
+        <span class="welcome-text">New Recipe</span>
+        <a href="profile.html" class="home-button cta-button">Home</a>
+        <a href="login.html" class="logout-button">Log Out</a>
+    </header>
+
+    <!-- טופס יצירת מתכון חדש -->
+    <main class="hero-section recipe-form-container">
+
+        <!-- הלוגיקה של הטופס מנוהלות בקובץ new_recipe.js -->
+        <form id="new-recipe-form" class="recipe-form">
+
+            <h2 class="form-title">Create a New Recipe</h2>
+
+            <!-- פרטי בסיס של המתכון -->
+            <section class="basic-details-section">
+                <label for="recipe-name">Recipe Name*:</label>
+                <input type="text" id="recipe-name" required placeholder="e.g., Grandma's Apple Pie">
+
+                <!-- הודעת שגיאה עבור שם המתכון -->
+                <div id="error-name" class="error-text"></div>
+
+                <div class="input-group-row">
+                    <div class="input-item">
+                        <label for="servings">Number of Servings*:</label>
+                        <input type="number" id="servings" min="1" required value="4">
+                        <div id="error-servings" class="error-text"></div>
+                    </div>
+
+                    <div class="input-item">
+                        <!-- בחירת קטגוריה / קבוצה למתכון (אופציונלי) -->
+                        <label for="group-select">Select Group:</label>
+                        <select id="group-select">
+                            <option value="none">None</option>
+                            <option value="desserts">Desserts</option>
+                            <option value="main-courses">Main Courses</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- העלאת תמונה למתכון (אופציונלי) -->
+                <label for="recipe-image">Recipe Image:</label>
+                <input type="file" id="recipe-image" accept="image/*">
+            </section>
+
+            <!-- ניהול רכיבי המתכון -->
+            <section class="ingredients-section">
+                <h3>Ingredients*:</h3>
+
+                <table id="ingredients-table" class="ingredients-table">
+                    <thead>
+                        <tr>
+                            <th>Ingredient Name</th>
+                            <th>Unit of Measure</th>
+                            <th>Quantity</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- שורות מתווספות דינמית באמצעות JavaScript -->
+                    </tbody>
+                </table>
+
+                <button type="button" id="add-ingredient-btn" class="add-ingredient-btn secondary-button ">
+                    + Add Ingredient
+                </button>
+
+                <div id="error-ingredients" class="error-text"></div>
+            </section>
+
+            <!-- הוראות הכנה -->
+            <section class="instructions-section">
+                <h3>Preparation Instructions (required):</h3>
+                <textarea id="instructions" rows="6" required
+                    placeholder="Step-by-step cooking instructions..."></textarea>
+
+                <div id="error-instructions" class="error-text"></div>
+            </section>
+
+            <button type="submit" id="save-recipe-btn" class="cta-button save-button">
+                Save Recipe
+            </button>
+
+            <!-- הודעת שגיאה עבור כשלון המסמך -->
+            <div id="general-error" class="error-text"></div>
+
+        </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="copyright-right">© 2025 TasteGrid</div>
+        <div class="contact-left">Email us at: TasteGrid@cooks.com</div>
+    </footer>
+
+</body>
+
+</html>

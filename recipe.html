@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteGrid | Recipe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="recipe.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header profile-header">
+        <h1 class="logo">TasteGrid</h1>
+        <span class="welcome-text">Hello, Hagar</span>
+        <a href="login.html" class="logout-button">Log Out</a>
+    </header>
+
+    <!-- כותרת הדף + כפתורי פעולות (שיתוף, הוספת מתכון, חזרה לפרופיל) -->
+    <div class="sub-header">
+        <h2 id="recipe-title" class="sub-header-title">Recipe title</h2>
+        <div class="header-actions">
+
+            <button id="share-btn" class="cta-button">Share</button>
+            <button id="add-recipe-btn" onclick="window.location.href='new_recipe.html'"class="cta-button add-button">Add +</button>
+            <button class="secondary-button" onclick="window.location.href='profile.html'">  Back to Profile → </button>
+        </div>
+    </div>
+
+    <!-- בקרות שיתוף -->
+    <section id="share-controls" class="share-controls" style="display: none;">
+        <input
+            type="text"
+            id="share-username"
+            placeholder="Enter username to share with">
+        <button id="send-share-btn" class="cta-button send-button" disabled>Send</button>
+        <span id="share-message"></span>
+    </section>
+
+    <!-- תוכן מרכזי: פרטי המתכון -->
+    <main class="recipe-detail-container">
+
+        <div class="recipe-content-wrapper">
+
+            <!-- תמונה -->
+            <div class="recipe-image-box">
+                <img id="recipe-main-image"
+                     src=""
+                     alt=""
+                     class="recipe-main-image">
+            </div>
+
+            <!-- מנות + רשימת מרכיבים -->
+            <div class="recipe-info-box">
+
+                <div class="servings-group-section">
+                    <div class="serving-input-item">
+                        <span>Servings:</span>
+                        <input
+                            id="current-servings"
+                            class="servings-input"
+                            type="number"
+                            min="1"
+                            value="4">
+                    </div>
+                </div>
+
+                <section class="ingredients-list-section">
+                    <h3>Ingredients</h3>
+                    <ul id="ingredients-list" class="ingredients-list">
+                        <!-- רשימת המרכיבים נטענת ונבנית דינמית באמצעות JavaScript -->
+                    </ul>
+
+                    <!-- הודעת אזהרה (מוסתרת כברירת מחדל ,JavaScript מציג/מסתיר לפי הצורך) -->
+                    <p id="ingredients-warning"
+                       class="ingredient-warning"
+                       style="display:none;">
+                        Note: Some ingredients use whole units and were scaled to fractional
+                        values. You may want to round them manually.
+                    </p>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- הוראות הכנה -->
+        <section class="instructions-section">
+            <h3>Instructions</h3>
+            <p id="recipe-instructions"></p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="copyright-right">© 2025 TasteGrid</div>
+        <div class="contact-left">Email us: TasteGrid@cooks.com</div>
+    </footer>
+
+
+</body>
+</html>
